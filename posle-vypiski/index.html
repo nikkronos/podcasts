@@ -71,6 +71,8 @@ details[open] .closed,details:not([open]) .opened{display:none}
 #announce:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;box-shadow:0 4px 18px #0001;border-radius:10px;z-index:7}
 .end{margin:36px 0;border-block:1px solid var(--line);flex-wrap:wrap}
 .end a{font-weight:600}
+.contacts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:30px;padding:20px 0 0;border-top:1px solid var(--line);font-size:16px}
+.contacts a{display:block;font-weight:600;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 mark{background:var(--hi);color:#152528;border-radius:2px}
 @media(max-width:890px){
@@ -111,18 +113,17 @@ h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}.meaning{font-size:12pt}.q
 <p id="result" role="status"></p><span id="announce" role="status"></span>
 <div class="grid">
 <nav class="side" aria-label="Главы"><p class="kicker">В этом видео</p><ol>
-<li><a href="#t0000"><time datetime="PT0S">00:00</time><span>Перед просмотром</span></a></li>
+<li><a href="#t0000"><time datetime="PT0S">00:00</time><span>Дисклеймер</span></a></li>
 <li><a href="#t0015"><time datetime="PT15S">00:15</time><span>Почему я записал это видео</span></a></li>
 <li><a href="#t0058"><time datetime="PT58S">00:58</time><span>Голосовые после выписки</span></a></li>
 <li><a href="#t0156"><time datetime="PT116S">01:56</time><span>Что скрывается за словами «просто вышел из больницы»</span></a></li>
 <li><a href="#t0229"><time datetime="PT149S">02:29</time><span>Почему я прошу не молчать</span></a></li>
 <li><a href="#t0309"><time datetime="PT189S">03:09</time><span>Кто я и каким был мой 2026 год</span></a></li>
-<li><a href="#t0507"><time datetime="PT307S">05:07</time><span>Как я пытался справиться сам</span></a></li>
+<li><a href="#t0507"><time datetime="PT307S">05:07</time><span>Как я (не) справился сам</span></a></li>
 <li><a href="#t0653"><time datetime="PT413S">06:53</time><span>«Про самое дорогое» — моя кошка</span></a></li>
 <li><a href="#t0734"><time datetime="PT454S">07:34</time><span>Ноябрьский кризис и потеря контроля</span></a></li>
 <li><a href="#t0923"><time datetime="PT563S">09:23</time><span>Чувство вины и внутренний суд</span></a></li>
-<li><a href="#t1048"><time datetime="PT648S">10:48</time><span>Два сообщения близкому человеку</span></a></li>
-<li><a href="#t1153"><time datetime="PT713S">11:53</time><span>Как меня нашли и вызвали скорую</span></a></li>
+<li><a href="#t1048"><time datetime="PT648S">10:48</time><span>Как AI спасал меня</span></a></li>
 <li><a href="#t1238"><time datetime="PT758S">12:38</time><span>25 дней в больнице</span></a></li>
 <li><a href="#t1457"><time datetime="PT897S">14:57</time><span>Как мы поддерживали друг друга в отделении</span></a></li>
 <li><a href="#t1529"><time datetime="PT929S">15:29</time><span>Почему я испугался выписки</span></a></li>
@@ -133,18 +134,17 @@ h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}.meaning{font-size:12pt}.q
 <li><a href="#t1958"><time datetime="PT1198S">19:58</time><span>«Я продолжаю»</span></a></li>
 </ol></nav>
 <section id="chapters" aria-label="Краткое содержание и расшифровка">
-<select class="mob" id="jump" aria-label="Выбрать главу" hidden><option value="">Перейти к главе…</option><option value="t0000">00:00 · Перед просмотром</option>
+<select class="mob" id="jump" aria-label="Выбрать главу" hidden><option value="">Перейти к главе…</option><option value="t0000">00:00 · Дисклеймер</option>
 <option value="t0015">00:15 · Почему я записал это видео</option>
 <option value="t0058">00:58 · Голосовые после выписки</option>
 <option value="t0156">01:56 · Что скрывается за словами «просто вышел из больницы»</option>
 <option value="t0229">02:29 · Почему я прошу не молчать</option>
 <option value="t0309">03:09 · Кто я и каким был мой 2026 год</option>
-<option value="t0507">05:07 · Как я пытался справиться сам</option>
+<option value="t0507">05:07 · Как я (не) справился сам</option>
 <option value="t0653">06:53 · «Про самое дорогое» — моя кошка</option>
 <option value="t0734">07:34 · Ноябрьский кризис и потеря контроля</option>
 <option value="t0923">09:23 · Чувство вины и внутренний суд</option>
-<option value="t1048">10:48 · Два сообщения близкому человеку</option>
-<option value="t1153">11:53 · Как меня нашли и вызвали скорую</option>
+<option value="t1048">10:48 · Как AI спасал меня</option>
 <option value="t1238">12:38 · 25 дней в больнице</option>
 <option value="t1457">14:57 · Как мы поддерживали друг друга в отделении</option>
 <option value="t1529">15:29 · Почему я испугался выписки</option>
@@ -155,7 +155,7 @@ h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}.meaning{font-size:12pt}.q
 <option value="t1958">19:58 · «Я продолжаю»</option></select>
 <article class="chapter" id="t0000">
 <div class="jump"><a href="#t0000" aria-label="Ссылка на главу 00:00"><time datetime="PT0S">00:00</time></a><span></span></div>
-<h2>Перед просмотром</h2>
+<h2>Дисклеймер</h2>
 <p class="meaning">На заставке — предупреждение о теме видео и обращение к тем, кому сейчас тяжело. На втором экране остаются два слова — «Не молчите!».</p>
 <details><summary><span class="closed">Текст на экране</span><span class="opened">Свернуть текст</span></summary><div class="read" aria-label="Заставки">
 <div class="speech" id="p0000"><a class="t" href="#p0000" aria-label="Ссылка на фрагмент 00:00"><time datetime="PT0S">00:00</time></a><p class="quote">Я рассказываю о своей депрессии, попытке суицида и восстановлении после больницы. Это мой личный опыт. Если сейчас вам тяжело, можно сделать паузу или отложить просмотр. Расскажите о своём состоянии близким людям, либо позвоните по телефону анонимной психологической помощи.</p></div>
@@ -209,7 +209,7 @@ h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}.meaning{font-size:12pt}.q
 </div></details></article>
 <article class="chapter" id="t0507">
 <div class="jump"><a href="#t0507" aria-label="Ссылка на главу 05:07"><time datetime="PT307S">05:07</time></a><span></span></div>
-<h2>Как я пытался справиться сам</h2>
+<h2>Как я (не) справился сам</h2>
 <p class="meaning">Никита вспоминает тренировки, йогу, прогулки и больше сотни прочитанных книг. По его ощущениям, размышления о психологии и философии порой ещё глубже погружали его в собственные переживания.</p>
 <details><summary><span class="closed">Читать расшифровку</span><span class="opened">Свернуть текст</span></summary><div class="read" aria-label="Слова Никиты">
 <div class="speech" id="p0507"><a class="t" href="#p0507" aria-label="Ссылка на фрагмент 05:07"><time datetime="PT307S">05:07</time></a><p class="quote">И вот в этой во всей кутерьме я варился практически один. И варился я без таблеток, без различных форм терапии, именно медикаментозной терапии.</p></div>
@@ -254,19 +254,13 @@ h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}.meaning{font-size:12pt}.q
 </div></details></article>
 <article class="chapter" id="t1048">
 <div class="jump"><a href="#t1048" aria-label="Ссылка на главу 10:48"><time datetime="PT648S">10:48</time></a><span></span></div>
-<h2>Два сообщения близкому человеку</h2>
-<p class="meaning">Речь идёт о событиях 13–15 ноября. По словам Никиты, его ИИ-ассистент дважды написал близкому человеку, что Никите нужна помощь.</p>
+<h2>Как AI спасал меня</h2>
+<p class="meaning">Речь идёт о событиях 13–15 ноября. По словам Никиты, его ИИ-ассистент дважды написал близкому человеку, что Никите нужна помощь. Никита вспоминает, как его нашли, вызвали скорую и отвезли в психиатрическую больницу. Сначала он думал, что проведёт там пару дней.</p>
 <details><summary><span class="closed">Читать расшифровку</span><span class="opened">Свернуть текст</span></summary><div class="read" aria-label="Слова Никиты">
 <div class="speech" id="p1048"><a class="t" href="#p1048" aria-label="Ссылка на фрагмент 10:48"><time datetime="PT648S">10:48</time></a><p class="quote">Собственно, это произошло ещё с 13-го по 15 ноября, то есть уже достаточно давно. То есть что произошло дальше?</p></div>
 <div class="speech" id="p1058"><a class="t" href="#p1058" aria-label="Ссылка на фрагмент 10:58"><time datetime="PT658S">10:58</time></a><p class="quote">Дальше — рояль в кустах. Скажем, то, что никто не ожидал. Моя нейросеть, ну, то есть моя агентская система из нейросетей, AI, который подключён к датчикам моего здоровья, увидел определённую погрешность, что-то не то.</p></div>
 <div class="speech" id="p1122"><a class="t" href="#p1122" aria-label="Ссылка на фрагмент 11:22"><time datetime="PT682S">11:22</time></a><p class="quote">И когда он увидел что-то не то, он решил, скажем, нарушить мой протокол безопасности и написал… Вот сюда выведу сообщение. Вот это сообщение — близкому человеку. И затем ещё раз продублировал его, как только получил ответ.</p></div>
-</div></details></article>
-<article class="chapter" id="t1153">
-<div class="jump"><a href="#t1153" aria-label="Ссылка на главу 11:53"><time datetime="PT713S">11:53</time></a><span></span></div>
-<h2>Как меня нашли и вызвали скорую</h2>
-<p class="meaning">Никита вспоминает, как его нашли, вызвали скорую и отвезли в психиатрическую больницу. Сначала он думал, что проведёт там пару дней.</p>
-<details><summary><span class="closed">Читать расшифровку</span><span class="opened">Свернуть текст</span></summary><div class="read" aria-label="Слова Никиты">
-<div class="speech" id="p1153"><a class="t" href="#p1153" aria-label="Ссылка на фрагмент 11:53"><time datetime="PT713S">11:53</time></a><p class="quote">Всё. Затем в течение 12 часов меня нашли, спасли, помогли воскреснуть, скажем. Вызвали скорую, и со скорой я уже уехал в больницу, психиатрическую меня увезли. Хотя я был полностью уже в сознании, полностью, скажем, дееспособен был, насколько это возможно.</p></div>
+<div class="speech" id="p1153"><a class="t" id="t1153" href="#p1153" aria-label="Ссылка на фрагмент 11:53"><time datetime="PT713S">11:53</time></a><p class="quote">Всё. Затем в течение 12 часов меня нашли, спасли, помогли воскреснуть, скажем. Вызвали скорую, и со скорой я уже уехал в больницу, психиатрическую меня увезли. Хотя я был полностью уже в сознании, полностью, скажем, дееспособен был, насколько это возможно.</p></div>
 <div class="speech" id="p1218"><a class="t" href="#p1218" aria-label="Ссылка на фрагмент 12:18"><time datetime="PT738S">12:18</time></a><p class="quote">Вот. И как мне сначала сказали, что это будет буквально пару дней. Ну, я поэтому и согласился, потому что отказаться было невозможно. Сказали, что либо по-доброму, либо по… либо с полицией поедем. Вот. Ну, я сказал, ладно, едем.</p></div>
 </div></details></article>
 <article class="chapter" id="t1238">
@@ -344,6 +338,10 @@ h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}.meaning{font-size:12pt}.q
 </div></details></article>
 </section>
 </div>
+<aside class="contacts" aria-label="Связаться с Никитой">
+<p>Любые вопросы и предложения<a href="https://t.me/kronos_lolly" rel="noopener noreferrer">@kronos_lolly</a></p>
+<p>Мой Telegram-канал<a href="https://t.me/be_the_whale" rel="noopener noreferrer">@be_the_whale</a></p>
+</aside>
 <footer class="end"><a href="../">Все выпуски</a><span>Никита · 29 декабря 2026</span><a href="#top">Наверх ↑</a></footer>
 </main>
 <script>
